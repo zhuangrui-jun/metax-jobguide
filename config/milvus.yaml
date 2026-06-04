@@ -1,0 +1,103 @@
+milvus:
+  uri: "http://127.0.0.1:19530"
+  token: ""
+  database: "default"
+  vector_field: "embedding"
+  metric_type: "COSINE"
+  index_type: "AUTOINDEX"
+  top_k: 20
+
+embedding:
+  # Embedding is configured separately from chat LLM.
+  # .env can override these values with EMBEDDING_* variables.
+  provider: "dashscope"
+  base_url: "https://dashscope.aliyuncs.com/api/v1"
+  model: "text-embedding-v4"
+  dimension: 2048
+  batch_size: 10
+  query_instruct: "Given a job seeker preference, retrieve relevant job descriptions"
+
+collections:
+  social:
+    name: "metax_social_jobs"
+    mysql_table: "social_jobs"
+    primary_key_prefix: "social_jobs"
+    recruit_type: "social"
+    filter_fields:
+      - "job_id"
+      - "city"
+      - "department"
+      - "job_function"
+      - "experience"
+      - "status"
+  campus:
+    name: "metax_campus_jobs"
+    mysql_table: "campus_jobs"
+    primary_key_prefix: "campus_jobs"
+    recruit_type: "campus"
+    filter_fields:
+      - "job_id"
+      - "city"
+      - "department"
+      - "job_function"
+      - "education"
+      - "commitment"
+      - "experience"
+      - "status"
+  referral:
+    name: "metax_referral_jobs"
+    mysql_table: "referral_jobs"
+    primary_key_prefix: "referral_jobs"
+    recruit_type: "referral"
+    filter_fields:
+      - "job_id"
+      - "city"
+      - "department"
+      - "job_function"
+      - "education"
+      - "experience"
+      - "status"
+
+schema:
+  pk:
+    type: "VARCHAR"
+    max_length: 128
+    description: "Milvus primary key, e.g. social_jobs:123"
+  job_id:
+    type: "INT64"
+    description: "MySQL primary key"
+  source_job_id:
+    type: "VARCHAR"
+    max_length: 128
+  job_name:
+    type: "VARCHAR"
+    max_length: 512
+  city:
+    type: "VARCHAR"
+    max_length: 1024
+  department:
+    type: "VARCHAR"
+    max_length: 512
+  job_function:
+    type: "VARCHAR"
+    max_length: 256
+  education:
+    type: "VARCHAR"
+    max_length: 128
+  commitment:
+    type: "VARCHAR"
+    max_length: 128
+  experience:
+    type: "VARCHAR"
+    max_length: 128
+  status:
+    type: "VARCHAR"
+    max_length: 64
+  content_hash:
+    type: "VARCHAR"
+    max_length: 64
+  embedding_text:
+    type: "VARCHAR"
+    max_length: 65535
+  embedding:
+    type: "FLOAT_VECTOR"

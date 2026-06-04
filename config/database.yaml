@@ -1,0 +1,36 @@
+mysql:
+  host: "127.0.0.1"
+  port: 3306
+  user: "root"
+  password: "zrzr62973"
+  database: "campus_recruitment"
+  charset: "utf8mb4"
+
+crawler:
+  org_id: "metax-tech"
+  page_size: 50
+  request_timeout_seconds: 30
+  sleep_seconds: 0.2
+  channels:
+    social:
+      name: "社会招聘"
+      table: "social_jobs"
+      site_id: 58147
+      url: "https://recruitment.metax-tech.com/social-recruitment/metax-tech/58147"
+    campus:
+      name: "校园招聘"
+      table: "campus_jobs"
+      site_id: 58131
+      url: "https://recruitment.metax-tech.com/campus-recruitment/metax-tech/58131"
+    referral:
+      name: "内部推荐"
+      table: "referral_jobs"
+      site_id: 58132
+      url: "https://recruitment.metax-tech.com/recommendation-recruitment/metax-tech/58132"
+
+server:
+  host: "127.0.0.1"
+  port: 8001
+  allowed_origins:
+    - "http://127.0.0.1:5173"
+    - "http://localhost:5173"
